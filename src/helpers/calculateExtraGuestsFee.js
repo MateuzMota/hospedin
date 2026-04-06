@@ -9,4 +9,6 @@ export const calculateExtraGuestsFee = (accomodation, guests) => {
 
     return extraGuestsFee;
   }
+
+  return 0;
 }
