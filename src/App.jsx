@@ -6,6 +6,7 @@ import { ACCOMMODATIONS } from "./data/accomodations";
 import { Select } from "./components/Select";
 import { useReservation } from "./hooks/useReservation";
 import { useEffect } from "react";
+import { Spinner } from "./components/Spinner";
 
 export const App = () => {
   const {
@@ -27,9 +28,13 @@ export const App = () => {
   }, [error])
 
   const handleSubmit = () => {
+    setResult(null);
+
     const data = calculateTarifario(mockData, accommodation, checkin, checkout, guests, setError);
 
-    setResult(data);
+    setTimeout(() => {
+      setResult(data);
+    }, 1500)
   }
 
   return (
@@ -45,7 +50,7 @@ export const App = () => {
           </div>
         </div>
 
-        {result && (
+        {result ? (
           <Card
             accommodation={result.name}
             nights={result.nights}
@@ -53,6 +58,10 @@ export const App = () => {
             cleaningFee={result.cleaningFee}
             total={result.total}
           />
+        ) : (
+          <div className="flex flex-row w-full justify-center items-center h-fit">
+            <Spinner />
+          </div>
         )}
 
         <button className="h-12 bg-white rounded-xl w-full" onClick={handleSubmit}>
