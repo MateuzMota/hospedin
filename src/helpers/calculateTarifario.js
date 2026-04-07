@@ -1,24 +1,31 @@
-import { ACCOMMODATIONS } from '../data/accomodations';
 import { calculateExtraGuestsFee } from './calculateExtraGuestsFee'
+import { calculateExtraWeekendFee } from './calculateExtraWeekendFee';
+import { calculateTotal } from './calculateTotal';
 import { countWeekendNights } from './countWeekendNights';
 import { validateReservationPeriod } from './validateReservationPeriod';
 
-
-export const calculateTarifatio = (accomodation, checkin, checkout, guests ) => {
-  const accommodationFind = ACCOMMODATIONS.find(a => a.id === accomodation);
-
+export const calculateTarifario = (data, accomodation, checkin, checkout, guests, setError) => {
   let nights = 0;
 
   try {
-    nights = validateReservationPeriod(accommodationFind, checkin, checkout);
+    nights = validateReservationPeriod(data, checkin, checkout);
   } catch (error) {
-    alert(error);
+    setError(error)
     return;
   }
 
   const extraGuestFee = calculateExtraGuestsFee(accomodation, guests);
-
   const weekendNights = countWeekendNights(checkin, checkout);
+  const extraWeekendNightsFee = calculateExtraWeekendFee(data, weekendNights);
+  const cleaningFee = data.cleaningFee;
+  const totalReservationValue = nights * data.pricePerNight;
+  const total = calculateTotal(extraWeekendNightsFee, extraGuestFee, totalReservationValue, cleaningFee);
 
-  return extraGuestFee, weekendNights, nights;
+  return {
+    name: data.name,
+    nights,
+    cleaningFee: data.cleaningFee,
+    guests,
+    total,
+  };
 }
