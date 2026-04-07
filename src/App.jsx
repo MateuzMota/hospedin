@@ -1,5 +1,6 @@
 import { calculateTarifario } from "./helpers/calculateTarifario"
 import { Datepicker } from "./components/Datepicker";
+import { Card } from "./components/Card"
 import { Input } from "./components/Input";
 import { ACCOMMODATIONS } from "./data/accomodations";
 import { Select } from "./components/Select";
@@ -26,21 +27,38 @@ export const App = () => {
   }, [error])
 
   const handleSubmit = () => {
-    const data = calculateTarifario(mockData, accommodation, checkin, checkout, guests, setError)
+    const data = calculateTarifario(mockData, accommodation, checkin, checkout, guests, setError);
 
     setResult(data);
   }
 
   return (
-    <div className="w-full h-screen bg-purple-400">
-      <Select options={options} value={accommodation} handleChange={setAccommodation} />
-      <Input value={guests} handleChange={setGuests} />
-      <Datepicker value={checkin} handleChange={setCheckin} />
-      <Datepicker value={checkout} handleChange={setCheckout} />
+    <div className="w-full h-full bg-slate-950">
+      <div className="flex flex-col w-180 h-screen p-6 bg-slate-900 m-auto gap-6">
+        <div className="flex flex-col gap-4">
+          <Select label="Nome da acomodação" options={options} value={accommodation} handleChange={setAccommodation} />
+          <Input label="Quantidade de adultos" value={guests} handleChange={setGuests} />
 
-      {result && (<div>{result.total}</div>)}
+          <div className="flex flex-row gap-4">
+            <Datepicker label="Dia de Check In" value={checkin} handleChange={setCheckin} />
+            <Datepicker label="Dia de Check Out" value={checkout} handleChange={setCheckout} />
+          </div>
+        </div>
 
-      <button onClick={handleSubmit}>Calcular valor da estadia</button>
+        {result && (
+          <Card
+            accommodation={result.name}
+            nights={result.nights}
+            pricePerNight={result.pricePerNight}
+            cleaningFee={result.cleaningFee}
+            total={result.total}
+          />
+        )}
+
+        <button className="h-12 bg-white rounded-xl w-full" onClick={handleSubmit}>
+          <strong className="text-slate-900 uppercase">Calcular valor da estadia</strong>
+        </button>
+      </div>
     </div>
   )
 }

@@ -5,7 +5,7 @@ export const useReservation = () => {
   const [checkout, setCheckout] = useState(new Date().toISOString().split('T')[0]);
   const [guests, setGuests] = useState(1);
   const [accommodation, setAccommodation] = useState('suite-jardim');
-  const [result, setResult] = useState({});
+  const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
 
   return {

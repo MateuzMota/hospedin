@@ -24,6 +24,7 @@ export const calculateTarifario = (data, accomodation, checkin, checkout, guests
   return {
     name: data.name,
     nights,
+    pricePerNight: data.pricePerNight,
     cleaningFee: data.cleaningFee,
     guests,
     total,
