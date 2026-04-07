@@ -14,12 +14,12 @@ export const calculateTarifario = (data, accomodation, checkin, checkout, guests
     return;
   }
 
-  const extraGuestFee = calculateExtraGuestsFee(accomodation, guests);
+  const extraGuestFee = calculateExtraGuestsFee(data, guests);
   const weekendNights = countWeekendNights(checkin, checkout);
   const extraWeekendNightsFee = calculateExtraWeekendFee(data, weekendNights);
   const cleaningFee = data.cleaningFee;
   const totalReservationValue = nights * data.pricePerNight;
-  const total = calculateTotal(extraWeekendNightsFee, extraGuestFee, totalReservationValue, cleaningFee);
+  const total = calculateTotal(extraWeekendNightsFee, extraGuestFee, totalReservationValue, cleaningFee, nights);
 
   return {
     name: data.name,

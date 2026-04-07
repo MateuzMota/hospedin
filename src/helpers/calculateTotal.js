@@ -1,8 +1,8 @@
 import { calculateDiscount } from "./calculatediscount";
 
-export const calculateTotal = (extraWeekendNightsFee, extraGuestFee, totalReservationValue, cleaningFee) => {
+export const calculateTotal = (extraWeekendNightsFee, extraGuestFee, totalReservationValue, cleaningFee, nights) => {
   const totalFee = extraWeekendNightsFee + extraGuestFee;
-  const totalWithDiscount = calculateDiscount((totalReservationValue + cleaningFee + totalFee));
+  const subtotal = totalReservationValue + cleaningFee + totalFee;
 
-  return totalWithDiscount;
-}
+  return nights > 7 ? calculateDiscount(subtotal) : subtotal;
+};

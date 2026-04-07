@@ -1,6 +1,4 @@
-import { ACCOMMODATIONS } from "../data/accomodations"
-
-export const calculateExtraGuestsFee = (data, accomodation, guests) => {
+export const calculateExtraGuestsFee = (data, guests) => {
   if (guests > data.maxGuests) {
     const extraGuests = guests - data.maxGuests;
     const extraGuestsFee = extraGuests * data.extraGuestFee;
